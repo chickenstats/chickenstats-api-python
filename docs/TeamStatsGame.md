@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**toi** | **float** |  | 
+**toi** | **float** |  | [optional] 
 **gf** | **int** |  | [optional] [default to 0]
 **ga** | **int** |  | [optional] [default to 0]
 **gf_adj** | **float** |  | [optional] [default to 0]
@@ -83,10 +83,10 @@ Name | Type | Description | Notes
 **pend4** | **int** |  | [optional] [default to 0]
 **pend5** | **int** |  | [optional] [default to 0]
 **pend10** | **int** |  | [optional] [default to 0]
-**season** | **int** |  | 
-**session** | **str** |  | 
-**game_id** | **int** |  | 
-**team** | **str** |  | 
+**season** | **int** |  | [optional] 
+**session** | **str** |  | [optional] 
+**game_id** | **int** |  | [optional] 
+**team** | **str** |  | [optional] 
 **opp_team** | **str** |  | [optional] 
 **strength_state** | **str** |  | [optional] 
 **period** | **int** |  | [optional] 

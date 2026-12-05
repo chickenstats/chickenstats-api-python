@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**api_id** | **int** |  | 
+**api_id** | **int** |  | [optional] 
 **eh_id** | **str** |  | [optional] 
-**name** | **str** |  | 
+**name** | **str** |  | [optional] 
 **position** | **str** |  | [optional] 
 **shoots** | **str** |  | [optional] 
 **catches** | **str** |  | [optional] 

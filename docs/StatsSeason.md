@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**season** | **int** |  | 
-**session** | **str** |  | 
+**season** | **int** |  | [optional] 
+**session** | **str** |  | [optional] 
 **game_id** | **int** |  | [optional] 
-**api_id** | **int** |  | 
+**api_id** | **int** |  | [optional] 
 **position** | **str** |  | [optional] 
-**team** | **str** |  | 
+**team** | **str** |  | [optional] 
 **opp_team** | **str** |  | [optional] 
 **strength_state** | **str** |  | [optional] 
 **period** | **int** |  | [optional] 
@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **opp_forwards_api_id** | **str** |  | [optional] 
 **opp_defense_api_id** | **str** |  | [optional] 
 **opp_goalie_api_id** | **int** |  | [optional] 
-**toi** | **float** |  | 
+**toi** | **float** |  | [optional] 
 **g** | **int** |  | [optional] [default to 0]
 **g_adj** | **float** |  | [optional] [default to 0]
 **ihdg** | **int** |  | [optional] [default to 0]

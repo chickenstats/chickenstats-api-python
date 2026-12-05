@@ -5,16 +5,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**season** | **int** |  | 
-**session** | **str** |  | 
-**game_id** | **int** |  | 
-**event_team** | **str** |  | 
+**season** | **int** |  | [optional] 
+**session** | **str** |  | [optional] 
+**game_id** | **int** |  | [optional] 
+**event_team** | **str** |  | [optional] 
 **event** | **str** |  | [optional] 
 **event_type** | **str** |  | [optional] 
 **description** | **str** |  | [optional] 
-**period** | **int** |  | 
-**period_seconds** | **int** |  | 
-**game_seconds** | **int** |  | 
+**period** | **int** |  | [optional] 
+**period_seconds** | **int** |  | [optional] 
+**game_seconds** | **int** |  | [optional] 
 **change_on_count** | **int** |  | [optional] 
 **change_off_count** | **int** |  | [optional] 
 **change_on_api_id** | **str** |  | [optional] 
@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 **change_off_goalie_count** | **int** |  | [optional] 
 **change_on_goalie_api_id** | **str** |  | [optional] 
 **change_off_goalie_api_id** | **str** |  | [optional] 
-**is_home** | **int** |  | 
+**is_home** | **int** |  | [optional] 
 **game** | [**GamePublic**](GamePublic.md) |  | [optional] 
 
 ## Example

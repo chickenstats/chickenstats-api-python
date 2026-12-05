@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | 
-**api_id** | **int** |  | 
-**season** | **int** |  | 
-**session** | **str** |  | 
-**situation** | **str** |  | 
+**id** | **str** |  | [optional] 
+**api_id** | **int** |  | [optional] 
+**season** | **int** |  | [optional] 
+**session** | **str** |  | [optional] 
+**situation** | **str** |  | [optional] 
 **team** | **str** |  | [optional] 
 **pos** | **str** |  | [optional] 
 **pos2** | **str** |  | [optional] 

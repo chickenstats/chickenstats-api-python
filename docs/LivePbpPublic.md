@@ -5,18 +5,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | 
-**season** | **int** |  | 
-**session** | **str** |  | 
-**game_id** | **int** |  | 
-**event_idx** | **int** |  | 
-**period** | **int** |  | 
-**period_seconds** | **int** |  | 
-**game_seconds** | **int** |  | 
+**id** | **int** |  | [optional] 
+**season** | **int** |  | [optional] 
+**session** | **str** |  | [optional] 
+**game_id** | **int** |  | [optional] 
+**event_idx** | **int** |  | [optional] 
+**period** | **int** |  | [optional] 
+**period_seconds** | **int** |  | [optional] 
+**game_seconds** | **int** |  | [optional] 
 **strength_state** | **str** |  | [optional] 
 **event_team** | **str** |  | [optional] 
 **opp_team** | **str** |  | [optional] 
-**event** | **str** |  | 
+**event** | **str** |  | [optional] 
 **description** | **str** |  | [optional] 
 **zone** | **str** |  | [optional] 
 **coords_x** | **float** |  | [optional] 
@@ -30,9 +30,9 @@ Name | Type | Description | Notes
 **player_3_api_id** | **int** |  | [optional] 
 **player_3_type** | **str** |  | [optional] 
 **score_state** | **str** |  | [optional] 
-**score_diff** | **int** |  | 
-**forwards_percent** | **float** |  | 
-**opp_forwards_percent** | **float** |  | 
+**score_diff** | **int** |  | [optional] 
+**forwards_percent** | **float** |  | [optional] 
+**opp_forwards_percent** | **float** |  | [optional] 
 **shot_type** | **str** |  | [optional] 
 **event_length** | **int** |  | [optional] 
 **event_distance** | **float** |  | [optional] 
@@ -57,14 +57,14 @@ Name | Type | Description | Notes
 **opp_forwards_count** | **int** |  | [optional] 
 **opp_defense_api_id** | **str** |  | [optional] 
 **opp_defense_count** | **int** |  | [optional] 
-**home_score** | **int** |  | 
-**home_score_diff** | **int** |  | 
-**away_score** | **int** |  | 
-**away_score_diff** | **int** |  | 
-**is_home** | **int** |  | 
-**is_away** | **int** |  | 
-**home_skaters** | **int** |  | 
-**away_skaters** | **int** |  | 
+**home_score** | **int** |  | [optional] 
+**home_score_diff** | **int** |  | [optional] 
+**away_score** | **int** |  | [optional] 
+**away_score_diff** | **int** |  | [optional] 
+**is_home** | **int** |  | [optional] 
+**is_away** | **int** |  | [optional] 
+**home_skaters** | **int** |  | [optional] 
+**away_skaters** | **int** |  | [optional] 
 **home_on_api_id** | **str** |  | [optional] 
 **away_on_api_id** | **str** |  | [optional] 
 **home_forwards_api_id** | **str** |  | [optional] 
@@ -144,7 +144,7 @@ Name | Type | Description | Notes
 **shootout_goal** | **int** |  | [optional] 
 **player** | [**PlayerPublic**](PlayerPublic.md) |  | [optional] 
 **game** | [**GamePublic**](GamePublic.md) |  | [optional] 
-**last_updated** | **datetime** |  | 
+**last_updated** | **datetime** |  | [optional] 
 
 ## Example
 

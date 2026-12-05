@@ -5,19 +5,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**season** | **int** |  | 
-**session** | **str** |  | 
-**game_id** | **int** |  | 
-**api_id** | **int** |  | 
-**team** | **str** |  | 
-**shift_count** | **int** |  | 
-**period** | **int** |  | 
-**start_time_seconds** | **int** |  | 
-**end_time_seconds** | **int** |  | 
-**duration_seconds** | **int** |  | 
+**season** | **int** |  | [optional] 
+**session** | **str** |  | [optional] 
+**game_id** | **int** |  | [optional] 
+**api_id** | **int** |  | [optional] 
+**team** | **str** |  | [optional] 
+**shift_count** | **int** |  | [optional] 
+**period** | **int** |  | [optional] 
+**start_time_seconds** | **int** |  | [optional] 
+**end_time_seconds** | **int** |  | [optional] 
+**duration_seconds** | **int** |  | [optional] 
 **goalie** | **int** |  | [optional] [default to 0]
-**is_home** | **int** |  | 
-**is_away** | **int** |  | 
+**is_home** | **int** |  | [optional] 
+**is_away** | **int** |  | [optional] 
 **player** | [**PlayerPublic**](PlayerPublic.md) |  | [optional] 
 **game** | [**GamePublic**](GamePublic.md) |  | [optional] 
 

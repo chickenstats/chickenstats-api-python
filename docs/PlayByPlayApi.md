@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 
 # **read_pbp**
-> PbpResponse read_pbp(limit=limit, offset=offset, with_total=with_total, season=season, sessions=sessions, game_id=game_id, play_id=play_id, event=event, player_1=player_1, goalie=goalie, event_team=event_team, opp_team=opp_team, strength_state=strength_state, include=include, after=after)
+> PbpResponse read_pbp(limit=limit, offset=offset, with_total=with_total, fields=fields, season=season, sessions=sessions, game_id=game_id, play_id=play_id, event=event, player_1=player_1, goalie=goalie, event_team=event_team, opp_team=opp_team, strength_state=strength_state, include=include, after=after)
 
 Play-by-play
 
@@ -44,6 +44,7 @@ with chickenstats_api.ApiClient(configuration) as api_client:
     limit = 56 # int | Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400. (optional)
     offset = 0 # int | Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. (optional) (default to 0)
     with_total = True # bool | Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works. (optional) (default to True)
+    fields = ['fields_example'] # List[str] | Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` and `include` read, such as play-by-play's game_id and id, come back too. (optional)
     season = [56] # List[int] |  (optional)
     sessions = ['sessions_example'] # List[str] |  (optional)
     game_id = [56] # List[int] |  (optional)
@@ -59,7 +60,7 @@ with chickenstats_api.ApiClient(configuration) as api_client:
 
     try:
         # Play-by-play
-        api_response = api_instance.read_pbp(limit=limit, offset=offset, with_total=with_total, season=season, sessions=sessions, game_id=game_id, play_id=play_id, event=event, player_1=player_1, goalie=goalie, event_team=event_team, opp_team=opp_team, strength_state=strength_state, include=include, after=after)
+        api_response = api_instance.read_pbp(limit=limit, offset=offset, with_total=with_total, fields=fields, season=season, sessions=sessions, game_id=game_id, play_id=play_id, event=event, player_1=player_1, goalie=goalie, event_team=event_team, opp_team=opp_team, strength_state=strength_state, include=include, after=after)
         print("The response of PlayByPlayApi->read_pbp:\n")
         pprint(api_response)
     except Exception as e:
@@ -76,6 +77,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| Rows per page. When omitted, 10,000 or your tier&#39;s maximum, whichever is smaller; the response&#39;s &#x60;limit&#x60; says which. A value over your tier&#39;s maximum is refused with a 400. | [optional] 
  **offset** | **int**| Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. | [optional] [default to 0]
  **with_total** | **bool**| Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. &#x60;total&#x60; is then -1 and &#x60;has_next&#x60; still works. | [optional] [default to True]
+ **fields** | [**List[str]**](str.md)| Columns to return, repeated or comma-separated: &#x60;fields&#x3D;game_id&amp;fields&#x3D;event&#x60; or &#x60;fields&#x3D;game_id,event&#x60;. Leave it out for every column. Names are the columns of this endpoint&#39;s rows; an unknown one is a 422. The columns &#x60;after&#x60; and &#x60;include&#x60; read, such as play-by-play&#39;s game_id and id, come back too. | [optional] 
  **season** | [**List[int]**](int.md)|  | [optional] 
  **sessions** | [**List[str]**](str.md)|  | [optional] 
  **game_id** | [**List[int]**](int.md)|  | [optional] 

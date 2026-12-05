@@ -5,17 +5,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**game_id** | **int** |  | 
-**event_idx** | **int** |  | 
-**season** | **int** |  | 
-**session** | **str** |  | 
-**event** | **str** |  | 
-**period** | **int** |  | 
-**period_seconds** | **int** |  | 
-**player_1_api_id** | **int** |  | 
-**base_xg** | **float** |  | 
-**context_xg** | **float** |  | 
-**pred_goal** | **float** |  | 
+**game_id** | **int** |  | [optional] 
+**event_idx** | **int** |  | [optional] 
+**season** | **int** |  | [optional] 
+**session** | **str** |  | [optional] 
+**event** | **str** |  | [optional] 
+**period** | **int** |  | [optional] 
+**period_seconds** | **int** |  | [optional] 
+**player_1_api_id** | **int** |  | [optional] 
+**base_xg** | **float** |  | [optional] 
+**context_xg** | **float** |  | [optional] 
+**pred_goal** | **float** |  | [optional] 
 
 ## Example
 

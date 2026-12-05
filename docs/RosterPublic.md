@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**season** | **int** |  | 
-**session** | **str** |  | 
-**game_id** | **int** |  | 
+**season** | **int** |  | [optional] 
+**session** | **str** |  | [optional] 
+**game_id** | **int** |  | [optional] 
 **api_id** | **int** |  | [optional] 
-**team** | **str** |  | 
+**team** | **str** |  | [optional] 
 **jersey** | **int** |  | [optional] 
 **position** | **str** |  | [optional] 
 **starter** | **int** |  | [optional] 

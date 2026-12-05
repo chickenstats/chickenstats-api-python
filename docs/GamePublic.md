@@ -5,17 +5,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**game_id** | **int** |  | 
-**season** | **int** |  | 
-**session** | **str** |  | 
-**game_date** | **str** |  | 
+**game_id** | **int** |  | [optional] 
+**season** | **int** |  | [optional] 
+**session** | **str** |  | [optional] 
+**game_date** | **str** |  | [optional] 
 **start_time** | **str** |  | [optional] 
 **start_time_utc** | **datetime** |  | [optional] 
 **game_state** | **str** |  | [optional] 
 **game_schedule_state** | **str** |  | [optional] 
 **game_outcome** | **str** |  | [optional] 
-**home_team** | **str** |  | 
-**away_team** | **str** |  | 
+**home_team** | **str** |  | [optional] 
+**away_team** | **str** |  | [optional] 
 **home_score** | **int** |  | [optional] 
 **away_score** | **int** |  | [optional] 
 **venue** | **str** |  | [optional] 

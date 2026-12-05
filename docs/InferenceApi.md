@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **read_pred_goal**
-> PredGoalResponse read_pred_goal(game_id=game_id, season=season, sessions=sessions, limit=limit, offset=offset, with_total=with_total)
+> PredGoalResponse read_pred_goal(game_id=game_id, season=season, sessions=sessions, limit=limit, offset=offset, with_total=with_total, fields=fields)
 
 Expected goals (pred_goal)
 
@@ -49,10 +49,11 @@ with chickenstats_api.ApiClient(configuration) as api_client:
     limit = 56 # int | Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400. (optional)
     offset = 0 # int | Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. (optional) (default to 0)
     with_total = True # bool |  (optional) (default to True)
+    fields = ['fields_example'] # List[str] | Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` and `include` read, such as play-by-play's game_id and id, come back too. (optional)
 
     try:
         # Expected goals (pred_goal)
-        api_response = api_instance.read_pred_goal(game_id=game_id, season=season, sessions=sessions, limit=limit, offset=offset, with_total=with_total)
+        api_response = api_instance.read_pred_goal(game_id=game_id, season=season, sessions=sessions, limit=limit, offset=offset, with_total=with_total, fields=fields)
         print("The response of InferenceApi->read_pred_goal:\n")
         pprint(api_response)
     except Exception as e:
@@ -72,6 +73,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| Rows per page. When omitted, 10,000 or your tier&#39;s maximum, whichever is smaller; the response&#39;s &#x60;limit&#x60; says which. A value over your tier&#39;s maximum is refused with a 400. | [optional] 
  **offset** | **int**| Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id. | [optional] [default to 0]
  **with_total** | **bool**|  | [optional] [default to True]
+ **fields** | [**List[str]**](str.md)| Columns to return, repeated or comma-separated: &#x60;fields&#x3D;game_id&amp;fields&#x3D;event&#x60; or &#x60;fields&#x3D;game_id,event&#x60;. Leave it out for every column. Names are the columns of this endpoint&#39;s rows; an unknown one is a 422. The columns &#x60;after&#x60; and &#x60;include&#x60; read, such as play-by-play&#39;s game_id and id, come back too. | [optional] 
 
 ### Return type
 

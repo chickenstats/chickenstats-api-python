@@ -149,7 +149,14 @@ Name | Type | Description | Notes
 **nzs** | **int** |  | [optional] [default to 0]
 **dzs** | **int** |  | [optional] [default to 0]
 **otf** | **int** |  | [optional] [default to 0]
-**player** | [**PlayerPublic**](PlayerPublic.md) |  | [optional] 
+**forwards** | **str** |  | [optional] 
+**defense** | **str** |  | [optional] 
+**own_goalie** | **str** |  | [optional] 
+**opp_forwards** | **str** |  | [optional] 
+**opp_defense** | **str** |  | [optional] 
+**opp_goalie** | **str** |  | [optional] 
+**player** | **str** |  | [optional] 
+**eh_id** | **str** |  | [optional] 
 
 ## Example
 

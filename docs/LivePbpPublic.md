@@ -142,8 +142,10 @@ Name | Type | Description | Notes
 **cs_version** | **str** |  | [optional] 
 **shootout_attempt** | **int** |  | [optional] 
 **shootout_goal** | **int** |  | [optional] 
-**player** | [**PlayerPublic**](PlayerPublic.md) |  | [optional] 
-**game** | [**GamePublic**](GamePublic.md) |  | [optional] 
+**player_1** | **str** |  | [optional] 
+**player_2** | **str** |  | [optional] 
+**player_3** | **str** |  | [optional] 
+**game_date** | **str** |  | [optional] 
 **last_updated** | **datetime** |  | [optional] 
 
 ## Example

@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **base_xg** | **float** |  | [optional] 
 **context_xg** | **float** |  | [optional] 
 **pred_goal** | **float** |  | [optional] 
+**player_1** | **str** |  | [optional] 
+**game_date** | **str** |  | [optional] 
 
 ## Example
 

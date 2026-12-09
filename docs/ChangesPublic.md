@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 **change_on_goalie_api_id** | **str** |  | [optional] 
 **change_off_goalie_api_id** | **str** |  | [optional] 
 **is_home** | **int** |  | [optional] 
-**game** | [**GamePublic**](GamePublic.md) |  | [optional] 
+**game_date** | **str** |  | [optional] 
 
 ## Example
 

@@ -97,7 +97,13 @@ Name | Type | Description | Notes
 **opp_forwards_api_id** | **str** |  | [optional] 
 **opp_defense_api_id** | **str** |  | [optional] 
 **opp_goalie_api_id** | **int** |  | [optional] 
-**game** | [**GamePublic**](GamePublic.md) |  | [optional] 
+**forwards** | **str** |  | [optional] 
+**defense** | **str** |  | [optional] 
+**own_goalie** | **str** |  | [optional] 
+**opp_forwards** | **str** |  | [optional] 
+**opp_defense** | **str** |  | [optional] 
+**opp_goalie** | **str** |  | [optional] 
+**game_date** | **str** |  | [optional] 
 
 ## Example
 

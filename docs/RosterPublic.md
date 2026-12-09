@@ -18,8 +18,9 @@ Name | Type | Description | Notes
 **alternate_captain** | **int** |  | [optional] 
 **status** | **str** |  | [optional] 
 **active** | **int** |  | [optional] 
-**player** | [**PlayerPublic**](PlayerPublic.md) |  | [optional] 
-**game** | [**GamePublic**](GamePublic.md) |  | [optional] 
+**player_name** | **str** |  | [optional] 
+**eh_id** | **str** |  | [optional] 
+**game_date** | **str** |  | [optional] 
 
 ## Example
 

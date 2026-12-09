@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **offset** | **int** |  | 
 **has_next** | **bool** |  | 
 **notice** | **str** |  | [optional] 
-**data** | [**List[RapmScores]**](RapmScores.md) |  | 
+**data** | [**List[RapmPublic]**](RapmPublic.md) |  | 
 
 ## Example
 

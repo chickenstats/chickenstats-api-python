@@ -56,14 +56,15 @@ chickenstats_api/models/newsletter_preference.py
 chickenstats_api/models/newsletters.py
 chickenstats_api/models/o_auth_error.py
 chickenstats_api/models/password_recovery.py
+chickenstats_api/models/pbp_file.py
 chickenstats_api/models/pbp_public.py
 chickenstats_api/models/pbp_response.py
 chickenstats_api/models/player_public.py
 chickenstats_api/models/player_response.py
 chickenstats_api/models/pred_goal_response.py
 chickenstats_api/models/pred_goal_row.py
+chickenstats_api/models/rapm_public.py
 chickenstats_api/models/rapm_response.py
-chickenstats_api/models/rapm_scores.py
 chickenstats_api/models/recovery_codes.py
 chickenstats_api/models/recovery_confirm.py
 chickenstats_api/models/recovery_request.py
@@ -130,6 +131,7 @@ docs/NewsletterPreference.md
 docs/Newsletters.md
 docs/OAuthError.md
 docs/PasswordRecovery.md
+docs/PbpFile.md
 docs/PbpPublic.md
 docs/PbpResponse.md
 docs/PlayByPlayApi.md
@@ -139,8 +141,8 @@ docs/PlayersApi.md
 docs/PredGoalResponse.md
 docs/PredGoalRow.md
 docs/RapmApi.md
+docs/RapmPublic.md
 docs/RapmResponse.md
-docs/RapmScores.md
 docs/RecoveryCodes.md
 docs/RecoveryConfirm.md
 docs/RecoveryRequest.md
@@ -219,6 +221,7 @@ test/test_newsletter_preference.py
 test/test_newsletters.py
 test/test_o_auth_error.py
 test/test_password_recovery.py
+test/test_pbp_file.py
 test/test_pbp_public.py
 test/test_pbp_response.py
 test/test_play_by_play_api.py
@@ -228,8 +231,8 @@ test/test_players_api.py
 test/test_pred_goal_response.py
 test/test_pred_goal_row.py
 test/test_rapm_api.py
+test/test_rapm_public.py
 test/test_rapm_response.py
-test/test_rapm_scores.py
 test/test_recovery_codes.py
 test/test_recovery_confirm.py
 test/test_recovery_request.py

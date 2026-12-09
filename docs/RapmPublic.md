@@ -1,4 +1,4 @@
-# RapmScores
+# RapmPublic
 
 
 ## Properties
@@ -69,23 +69,25 @@ Name | Type | Description | Notes
 **total_rapm_context_xg_z** | **float** |  | [optional] 
 **total_rapm_corsi_z** | **float** |  | [optional] 
 **total_rapm_goals_z** | **float** |  | [optional] 
+**player** | **str** |  | [optional] 
+**eh_id** | **str** |  | [optional] 
 
 ## Example
 
 ```python
-from chickenstats_api.models.rapm_scores import RapmScores
+from chickenstats_api.models.rapm_public import RapmPublic
 
 # TODO update the JSON string below
 json = "{}"
-# create an instance of RapmScores from a JSON string
-rapm_scores_instance = RapmScores.from_json(json)
+# create an instance of RapmPublic from a JSON string
+rapm_public_instance = RapmPublic.from_json(json)
 # print the JSON string representation of the object
-print(RapmScores.to_json())
+print(RapmPublic.to_json())
 
 # convert the object into a dict
-rapm_scores_dict = rapm_scores_instance.to_dict()
-# create an instance of RapmScores from a dict
-rapm_scores_from_dict = RapmScores.from_dict(rapm_scores_dict)
+rapm_public_dict = rapm_public_instance.to_dict()
+# create an instance of RapmPublic from a dict
+rapm_public_from_dict = RapmPublic.from_dict(rapm_public_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

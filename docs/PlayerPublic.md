@@ -7,17 +7,17 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **api_id** | **int** |  | [optional] 
 **eh_id** | **str** |  | [optional] 
-**name** | **str** |  | [optional] 
+**name** | **str** | The player&#39;s name, such as FILIP FORSBERG. | [optional] 
 **position** | **str** |  | [optional] 
-**shoots** | **str** |  | [optional] 
-**catches** | **str** |  | [optional] 
-**birth_date** | **date** |  | [optional] 
-**birth_city** | **str** |  | [optional] 
-**birth_state_province** | **str** |  | [optional] 
-**birth_country** | **str** |  | [optional] 
-**nationality** | **str** |  | [optional] 
-**height** | **float** |  | [optional] 
-**weight** | **int** |  | [optional] 
+**shoots** | **str** | A skater&#39;s shooting hand, L or R. | [optional] 
+**catches** | **str** | A goalie&#39;s catching hand, L or R. | [optional] 
+**birth_date** | **date** | Date of birth. | [optional] 
+**birth_city** | **str** | City of birth. | [optional] 
+**birth_state_province** | **str** | State or province of birth. | [optional] 
+**birth_country** | **str** | Country of birth. | [optional] 
+**nationality** | **str** | Nationality. | [optional] 
+**height** | **float** | Height in inches. | [optional] 
+**weight** | **int** | Weight in pounds. | [optional] 
 
 ## Example
 

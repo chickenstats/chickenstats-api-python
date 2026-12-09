@@ -13,11 +13,11 @@ Name | Type | Description | Notes
 **period** | **int** |  | [optional] 
 **period_seconds** | **int** |  | [optional] 
 **player_1_api_id** | **int** |  | [optional] 
-**base_xg** | **float** |  | [optional] 
-**context_xg** | **float** |  | [optional] 
-**pred_goal** | **float** |  | [optional] 
-**player_1** | **str** |  | [optional] 
-**game_date** | **str** |  | [optional] 
+**base_xg** | **float** | Expected goals from where the shot was taken and what kind of shot it was. Null for anything but a shot, miss or goal, or before the game is scored. | [optional] 
+**context_xg** | **float** | Expected goals from base_xg&#39;s inputs plus what led up to the shot. | [optional] 
+**pred_goal** | **float** | Expected goals from context_xg&#39;s inputs plus who took the shot and who faced it. | [optional] 
+**player_1** | **str** | Name of the player in player_1_api_id. | [optional] 
+**game_date** | **str** | Date of the game, such as 2023-10-10. | [optional] 
 
 ## Example
 

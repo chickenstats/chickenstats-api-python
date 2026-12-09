@@ -5,9 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**code** | **str** |  | [optional] 
+**detail** | [**Detail**](Detail.md) |  | [optional] 
+**request_id** | **str** |  | [optional] 
 **error** | **str** |  | [optional] 
 **error_description** | **str** |  | [optional] 
-**detail** | **str** |  | [optional] 
 
 ## Example
 

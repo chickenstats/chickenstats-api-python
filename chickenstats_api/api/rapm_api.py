@@ -3,9 +3,9 @@
 """
     chickenstats API
 
-     NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"detail\": ..., \"request_id\": ...}`, and the id is in the `X-Request-ID` header too. Send it along if you report a problem. 
+     NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Parameters  Every data route follows the same rules:  - A list takes repeated values, comma-separated ones, or both:   `team=NSH&team=DAL` and `team=NSH,DAL` are the same. - A filter is named after the row column it matches, such as `team`,   `event_team`, `strength_state` or `api_id`. A player's name filter pairs   with an id filter: `player` and `api_id`, `player_1` and `player_1_api_id`.   The exceptions are `sessions`, which matches `session` and takes `R` and   `P`; `play_id`, which matches play-by-play's `id`; and `goalie` and   `goalie_api_id`, which match `opp_goalie_api_id`. - An on/off parameter is a boolean that splits the rows by the columns it   names: `score_state`, `teammates` and `opposition` are off unless you turn   them on. `linemates` is on by default, since a `/lines` row without its   line is a `/team_stats` row. - `level` picks the grain of a game-level route: `game`, the default, or   `period`. Season rows have no `game_id` or `period`. - `fields` and `include` are lists too, and work the same on every route that   takes them.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"code\": ..., \"detail\": ..., \"request_id\": ...}`. `code` is a stable name to branch on, such as `quota_exceeded` or `tier_season_not_allowed`; each route lists the ones it sends. `detail` says it in words. The id is in the `X-Request-ID` header too. Send it along if you report a problem. 
 
-    The version of the OpenAPI document: 0.3.6
+    The version of the OpenAPI document: 0.3.7
     Contact: chicken@chickenandstats.com
     Generated by OpenAPI Generator (https://openapi-generator.tech)
 
@@ -45,16 +45,17 @@ class RapmApi:
         self,
         limit: Annotated[Optional[Annotated[int, Field(le=50000, strict=True, ge=1)]], Field(description="Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=10000000, strict=True, ge=0)]], Field(description="Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id.")] = None,
+        after: Annotated[Optional[StrictStr], Field(description="Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page.")] = None,
         with_total: Annotated[Optional[StrictBool], Field(description="Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works.")] = None,
-        fields: Annotated[Optional[List[StrictStr]], Field(description="Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record.")] = None,
-        season: Optional[List[StrictInt]] = None,
-        sessions: Optional[List[StrictStr]] = None,
-        situation: Optional[List[StrictStr]] = None,
-        player: Optional[List[StrictStr]] = None,
-        api_id: Optional[List[StrictInt]] = None,
-        eh_id: Optional[List[StrictStr]] = None,
-        team: Optional[List[StrictStr]] = None,
-        pos: Optional[List[StrictStr]] = None,
+        fields: Annotated[Optional[List[StrictStr]], Field(description="Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record.")] = None,
+        season: Annotated[Optional[List[StrictInt]], Field(description="Seasons, as 8-digit numbers: 20232024 is 2023-24.")] = None,
+        sessions: Annotated[Optional[List[StrictStr]], Field(description="R: scores are fit on the regular season only.")] = None,
+        situation: Annotated[Optional[List[StrictStr]], Field(description="EV for even strength, PP for the power play, SH for shorthanded.")] = None,
+        player: Annotated[Optional[List[StrictStr]], Field(description="Player names, such as FILIP FORSBERG, in any case.")] = None,
+        api_id: Annotated[Optional[List[StrictInt]], Field(description="NHL API player IDs, such as 8476887.")] = None,
+        eh_id: Annotated[Optional[List[StrictStr]], Field(description="Evolving Hockey player IDs, such as FILIP.FORSBERG.")] = None,
+        team: Annotated[Optional[List[StrictStr]], Field(description="Three-letter team codes, such as NSH.")] = None,
+        pos: Annotated[Optional[List[StrictStr]], Field(description="F for forwards, D for defensemen.")] = None,
         _request_timeout: Optional[Union[float, Tuple[float, float]]] = None,
     ) -> RapmResponse:
         """RAPM scores
@@ -64,25 +65,27 @@ class RapmApi:
         :type limit: int
         :param offset: Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id.
         :type offset: int
+        :param after: Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page.
+        :type after: str
         :param with_total: Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works.
         :type with_total: bool
-        :param fields: Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record.
+        :param fields: Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record.
         :type fields: List[str]
-        :param season:
+        :param season: Seasons, as 8-digit numbers: 20232024 is 2023-24.
         :type season: List[int]
-        :param sessions:
+        :param sessions: R: scores are fit on the regular season only.
         :type sessions: List[str]
-        :param situation:
+        :param situation: EV for even strength, PP for the power play, SH for shorthanded.
         :type situation: List[str]
-        :param player:
+        :param player: Player names, such as FILIP FORSBERG, in any case.
         :type player: List[str]
-        :param api_id:
+        :param api_id: NHL API player IDs, such as 8476887.
         :type api_id: List[int]
-        :param eh_id:
+        :param eh_id: Evolving Hockey player IDs, such as FILIP.FORSBERG.
         :type eh_id: List[str]
-        :param team:
+        :param team: Three-letter team codes, such as NSH.
         :type team: List[str]
-        :param pos:
+        :param pos: F for forwards, D for defensemen.
         :type pos: List[str]
         :return: Returns the result object.
         """ # noqa: E501
@@ -90,6 +93,7 @@ class RapmApi:
         _param = self._read_rapm_serialize(
             limit=limit,
             offset=offset,
+            after=after,
             with_total=with_total,
             fields=fields,
             season=season,
@@ -109,7 +113,12 @@ class RapmApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RapmResponse",
             '401': "OAuthError",
-            '422': "HTTPValidationError",
+            '400': "ErrorBody",
+            '403': "ErrorBody",
+            '422': "ErrorBody",
+            '429': "ErrorBody",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
         }
 
         response_data = self.api_client.call_api(
@@ -128,16 +137,17 @@ class RapmApi:
         self,
         limit: Annotated[Optional[Annotated[int, Field(le=50000, strict=True, ge=1)]], Field(description="Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=10000000, strict=True, ge=0)]], Field(description="Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id.")] = None,
+        after: Annotated[Optional[StrictStr], Field(description="Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page.")] = None,
         with_total: Annotated[Optional[StrictBool], Field(description="Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works.")] = None,
-        fields: Annotated[Optional[List[StrictStr]], Field(description="Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record.")] = None,
-        season: Optional[List[StrictInt]] = None,
-        sessions: Optional[List[StrictStr]] = None,
-        situation: Optional[List[StrictStr]] = None,
-        player: Optional[List[StrictStr]] = None,
-        api_id: Optional[List[StrictInt]] = None,
-        eh_id: Optional[List[StrictStr]] = None,
-        team: Optional[List[StrictStr]] = None,
-        pos: Optional[List[StrictStr]] = None,
+        fields: Annotated[Optional[List[StrictStr]], Field(description="Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record.")] = None,
+        season: Annotated[Optional[List[StrictInt]], Field(description="Seasons, as 8-digit numbers: 20232024 is 2023-24.")] = None,
+        sessions: Annotated[Optional[List[StrictStr]], Field(description="R: scores are fit on the regular season only.")] = None,
+        situation: Annotated[Optional[List[StrictStr]], Field(description="EV for even strength, PP for the power play, SH for shorthanded.")] = None,
+        player: Annotated[Optional[List[StrictStr]], Field(description="Player names, such as FILIP FORSBERG, in any case.")] = None,
+        api_id: Annotated[Optional[List[StrictInt]], Field(description="NHL API player IDs, such as 8476887.")] = None,
+        eh_id: Annotated[Optional[List[StrictStr]], Field(description="Evolving Hockey player IDs, such as FILIP.FORSBERG.")] = None,
+        team: Annotated[Optional[List[StrictStr]], Field(description="Three-letter team codes, such as NSH.")] = None,
+        pos: Annotated[Optional[List[StrictStr]], Field(description="F for forwards, D for defensemen.")] = None,
         _request_timeout: Optional[Union[float, Tuple[float, float]]] = None,
     ) -> ApiResponse[RapmResponse]:
         """RAPM scores
@@ -147,25 +157,27 @@ class RapmApi:
         :type limit: int
         :param offset: Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id.
         :type offset: int
+        :param after: Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page.
+        :type after: str
         :param with_total: Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works.
         :type with_total: bool
-        :param fields: Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record.
+        :param fields: Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record.
         :type fields: List[str]
-        :param season:
+        :param season: Seasons, as 8-digit numbers: 20232024 is 2023-24.
         :type season: List[int]
-        :param sessions:
+        :param sessions: R: scores are fit on the regular season only.
         :type sessions: List[str]
-        :param situation:
+        :param situation: EV for even strength, PP for the power play, SH for shorthanded.
         :type situation: List[str]
-        :param player:
+        :param player: Player names, such as FILIP FORSBERG, in any case.
         :type player: List[str]
-        :param api_id:
+        :param api_id: NHL API player IDs, such as 8476887.
         :type api_id: List[int]
-        :param eh_id:
+        :param eh_id: Evolving Hockey player IDs, such as FILIP.FORSBERG.
         :type eh_id: List[str]
-        :param team:
+        :param team: Three-letter team codes, such as NSH.
         :type team: List[str]
-        :param pos:
+        :param pos: F for forwards, D for defensemen.
         :type pos: List[str]
         :return: Returns the result object.
         """ # noqa: E501
@@ -173,6 +185,7 @@ class RapmApi:
         _param = self._read_rapm_serialize(
             limit=limit,
             offset=offset,
+            after=after,
             with_total=with_total,
             fields=fields,
             season=season,
@@ -192,7 +205,12 @@ class RapmApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RapmResponse",
             '401': "OAuthError",
-            '422': "HTTPValidationError",
+            '400': "ErrorBody",
+            '403': "ErrorBody",
+            '422': "ErrorBody",
+            '429': "ErrorBody",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
         }
 
         response_data = self.api_client.call_api(
@@ -211,16 +229,17 @@ class RapmApi:
         self,
         limit: Annotated[Optional[Annotated[int, Field(le=50000, strict=True, ge=1)]], Field(description="Rows per page. When omitted, 10,000 or your tier's maximum, whichever is smaller; the response's `limit` says which. A value over your tier's maximum is refused with a 400.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(le=10000000, strict=True, ge=0)]], Field(description="Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id.")] = None,
+        after: Annotated[Optional[StrictStr], Field(description="Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page.")] = None,
         with_total: Annotated[Optional[StrictBool], Field(description="Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works.")] = None,
-        fields: Annotated[Optional[List[StrictStr]], Field(description="Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record.")] = None,
-        season: Optional[List[StrictInt]] = None,
-        sessions: Optional[List[StrictStr]] = None,
-        situation: Optional[List[StrictStr]] = None,
-        player: Optional[List[StrictStr]] = None,
-        api_id: Optional[List[StrictInt]] = None,
-        eh_id: Optional[List[StrictStr]] = None,
-        team: Optional[List[StrictStr]] = None,
-        pos: Optional[List[StrictStr]] = None,
+        fields: Annotated[Optional[List[StrictStr]], Field(description="Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record.")] = None,
+        season: Annotated[Optional[List[StrictInt]], Field(description="Seasons, as 8-digit numbers: 20232024 is 2023-24.")] = None,
+        sessions: Annotated[Optional[List[StrictStr]], Field(description="R: scores are fit on the regular season only.")] = None,
+        situation: Annotated[Optional[List[StrictStr]], Field(description="EV for even strength, PP for the power play, SH for shorthanded.")] = None,
+        player: Annotated[Optional[List[StrictStr]], Field(description="Player names, such as FILIP FORSBERG, in any case.")] = None,
+        api_id: Annotated[Optional[List[StrictInt]], Field(description="NHL API player IDs, such as 8476887.")] = None,
+        eh_id: Annotated[Optional[List[StrictStr]], Field(description="Evolving Hockey player IDs, such as FILIP.FORSBERG.")] = None,
+        team: Annotated[Optional[List[StrictStr]], Field(description="Three-letter team codes, such as NSH.")] = None,
+        pos: Annotated[Optional[List[StrictStr]], Field(description="F for forwards, D for defensemen.")] = None,
         _request_timeout: Optional[Union[float, Tuple[float, float]]] = None,
     ) -> RESTResponseType:
         """RAPM scores
@@ -230,25 +249,27 @@ class RapmApi:
         :type limit: int
         :param offset: Rows to skip. At most 10,000,000; past that, narrow the query with a filter such as season or game_id.
         :type offset: int
+        :param after: Cursor from the previous page's `next_cursor`. Reads the rows after it, in the same order, at the cost of one page however deep it is: use it instead of a large `offset`. Send the same filters with it. Not combined with `offset`; `total` is -1 on a cursor page.
+        :type after: str
         :param with_total: Include the exact total row count. Set false on broad queries: the count scans every matching row, which on a season-wide filter costs far more than the page itself. `total` is then -1 and `has_next` still works.
         :type with_total: bool
-        :param fields: Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. The columns `after` reads, play-by-play's game_id and id, come back too, and `include` still adds its record.
+        :param fields: Columns to return, repeated or comma-separated: `fields=game_id&fields=event` or `fields=game_id,event`. Leave it out for every column. Names are the columns of this endpoint's rows; an unknown one is a 422. Play-by-play's game_id and id come back too, and `include` still adds its record.
         :type fields: List[str]
-        :param season:
+        :param season: Seasons, as 8-digit numbers: 20232024 is 2023-24.
         :type season: List[int]
-        :param sessions:
+        :param sessions: R: scores are fit on the regular season only.
         :type sessions: List[str]
-        :param situation:
+        :param situation: EV for even strength, PP for the power play, SH for shorthanded.
         :type situation: List[str]
-        :param player:
+        :param player: Player names, such as FILIP FORSBERG, in any case.
         :type player: List[str]
-        :param api_id:
+        :param api_id: NHL API player IDs, such as 8476887.
         :type api_id: List[int]
-        :param eh_id:
+        :param eh_id: Evolving Hockey player IDs, such as FILIP.FORSBERG.
         :type eh_id: List[str]
-        :param team:
+        :param team: Three-letter team codes, such as NSH.
         :type team: List[str]
-        :param pos:
+        :param pos: F for forwards, D for defensemen.
         :type pos: List[str]
         :return: Returns the result object.
         """ # noqa: E501
@@ -256,6 +277,7 @@ class RapmApi:
         _param = self._read_rapm_serialize(
             limit=limit,
             offset=offset,
+            after=after,
             with_total=with_total,
             fields=fields,
             season=season,
@@ -275,7 +297,12 @@ class RapmApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RapmResponse",
             '401': "OAuthError",
-            '422': "HTTPValidationError",
+            '400': "ErrorBody",
+            '403': "ErrorBody",
+            '422': "ErrorBody",
+            '429': "ErrorBody",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
         }
 
         response_data = self.api_client.call_api(
@@ -289,6 +316,7 @@ class RapmApi:
         self,
         limit,
         offset,
+        after,
         with_total,
         fields,
         season,
@@ -337,6 +365,10 @@ class RapmApi:
         if offset is not None:
             
             _query_params.append(('offset', offset))
+            
+        if after is not None:
+            
+            _query_params.append(('after', after))
             
         if with_total is not None:
             

@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 **change_on_goalie_api_id** | **str** |  | [optional] 
 **change_off_goalie_api_id** | **str** |  | [optional] 
 **is_home** | **int** |  | [optional] 
-**game_date** | **str** |  | [optional] 
+**game_date** | **str** | Date of the game, such as 2023-10-10. | [optional] 
 
 ## Example
 

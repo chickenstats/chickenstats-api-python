@@ -5,6 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**code** | **str** |  | [optional] 
+**detail** | [**Detail**](Detail.md) |  | [optional] 
+**request_id** | **str** |  | [optional] 
 **error** | **str** |  | 
 **error_description** | **str** |  | 
 **mfa_token** | **str** |  | 

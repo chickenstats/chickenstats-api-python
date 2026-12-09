@@ -8,15 +8,15 @@ Name | Type | Description | Notes
 **season** | **int** |  | 
 **team** | **str** |  | 
 **points** | **int** |  | [optional] 
-**points_percentage** | **float** |  | [optional] 
+**points_percentage** | **float** | Points as a share of the points available, such as 0.604. | [optional] 
 **wins** | **int** |  | [optional] 
 **losses** | **int** |  | [optional] 
-**otl** | **int** |  | [optional] 
+**otl** | **int** | Losses in overtime or the shootout. | [optional] 
 **games_played** | **int** |  | [optional] 
-**goals_scored** | **int** |  | [optional] 
+**goals_scored** | **int** | Goals scored. | [optional] 
 **goals_against** | **int** |  | [optional] 
-**streak** | **str** |  | [optional] 
-**last_updated** | **datetime** |  | [optional] 
+**streak** | **str** | The current streak, W, L or OT and its length, such as W3. | [optional] 
+**last_updated** | **datetime** | When these standings were loaded. | [optional] 
 
 ## Example
 

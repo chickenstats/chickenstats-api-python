@@ -3,9 +3,9 @@
 """
     chickenstats API
 
-     NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"detail\": ..., \"request_id\": ...}`, and the id is in the `X-Request-ID` header too. Send it along if you report a problem. 
+     NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Parameters  Every data route follows the same rules:  - A list takes repeated values, comma-separated ones, or both:   `team=NSH&team=DAL` and `team=NSH,DAL` are the same. - A filter is named after the row column it matches, such as `team`,   `event_team`, `strength_state` or `api_id`. A player's name filter pairs   with an id filter: `player` and `api_id`, `player_1` and `player_1_api_id`.   The exceptions are `sessions`, which matches `session` and takes `R` and   `P`; `play_id`, which matches play-by-play's `id`; and `goalie` and   `goalie_api_id`, which match `opp_goalie_api_id`. - An on/off parameter is a boolean that splits the rows by the columns it   names: `score_state`, `teammates` and `opposition` are off unless you turn   them on. `linemates` is on by default, since a `/lines` row without its   line is a `/team_stats` row. - `level` picks the grain of a game-level route: `game`, the default, or   `period`. Season rows have no `game_id` or `period`. - `fields` and `include` are lists too, and work the same on every route that   takes them.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"code\": ..., \"detail\": ..., \"request_id\": ...}`. `code` is a stable name to branch on, such as `quota_exceeded` or `tier_season_not_allowed`; each route lists the ones it sends. `detail` says it in words. The id is in the `X-Request-ID` header too. Send it along if you report a problem. 
 
-    The version of the OpenAPI document: 0.3.6
+    The version of the OpenAPI document: 0.3.7
     Contact: chicken@chickenandstats.com
     Generated by OpenAPI Generator (https://openapi-generator.tech)
 
@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,72 +27,72 @@ class RapmPublic(BaseModel):
     """
     RapmPublic
     """ # noqa: E501
-    id: Optional[StrictStr] = None
-    api_id: Optional[StrictInt] = None
-    season: Optional[StrictInt] = None
-    session: Optional[StrictStr] = None
-    situation: Optional[StrictStr] = None
-    team: Optional[StrictStr] = None
-    pos: Optional[StrictStr] = None
-    pos2: Optional[StrictStr] = None
-    toi_minutes: Optional[Union[StrictFloat, StrictInt]] = None
-    def_toi_minutes: Optional[Union[StrictFloat, StrictInt]] = None
-    rapm_off: Optional[Union[StrictFloat, StrictInt]] = None
-    rapm_def: Optional[Union[StrictFloat, StrictInt]] = None
-    off_coeff_corsi: Optional[Union[StrictFloat, StrictInt]] = None
-    off_coeff_goals: Optional[Union[StrictFloat, StrictInt]] = None
-    def_coeff_corsi: Optional[Union[StrictFloat, StrictInt]] = None
-    def_coeff_goals: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_for_context_xg: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_against_context_xg: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_diff_context_xg: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_for_corsi: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_against_corsi: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_diff_corsi: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_for_goals: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_against_goals: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_diff_goals: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_for_60_context_xg: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_against_60_context_xg: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_diff_60_context_xg: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_for_60_corsi: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_against_60_corsi: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_diff_60_corsi: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_for_60_goals: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_against_60_goals: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_diff_60_goals: Optional[Union[StrictFloat, StrictInt]] = None
-    total_rapm_context_xg: Optional[Union[StrictFloat, StrictInt]] = None
-    total_rapm_corsi: Optional[Union[StrictFloat, StrictInt]] = None
-    total_rapm_goals: Optional[Union[StrictFloat, StrictInt]] = None
-    off_coeff_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = None
-    off_coeff_corsi_z: Optional[Union[StrictFloat, StrictInt]] = None
-    off_coeff_goals_z: Optional[Union[StrictFloat, StrictInt]] = None
-    def_coeff_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = None
-    def_coeff_corsi_z: Optional[Union[StrictFloat, StrictInt]] = None
-    def_coeff_goals_z: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_for_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_against_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_diff_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_for_corsi_z: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_against_corsi_z: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_diff_corsi_z: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_for_goals_z: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_against_goals_z: Optional[Union[StrictFloat, StrictInt]] = None
-    metric_diff_goals_z: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_for_60_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_against_60_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_diff_60_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_for_60_corsi_z: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_against_60_corsi_z: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_diff_60_corsi_z: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_for_60_goals_z: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_against_60_goals_z: Optional[Union[StrictFloat, StrictInt]] = None
-    on_ice_diff_60_goals_z: Optional[Union[StrictFloat, StrictInt]] = None
-    total_rapm_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = None
-    total_rapm_corsi_z: Optional[Union[StrictFloat, StrictInt]] = None
-    total_rapm_goals_z: Optional[Union[StrictFloat, StrictInt]] = None
-    player: Optional[StrictStr] = None
-    eh_id: Optional[StrictStr] = None
+    id: Optional[StrictStr] = Field(default=None, description="api_id, season, R and situation, joined by dashes: 8476887-20232024-R-EV.")
+    api_id: Optional[StrictInt] = Field(default=None, description="The player's NHL API ID, such as 8476887.")
+    season: Optional[StrictInt] = Field(default=None, description="Season, such as 20232024. 0 is the career, a minutes-weighted mean.")
+    session: Optional[StrictStr] = Field(default=None, description="R: scores are fit on the regular season only.")
+    situation: Optional[StrictStr] = Field(default=None, description="EV for even strength, PP for the power play, SH for shorthanded.")
+    team: Optional[StrictStr] = Field(default=None, description="The player's team: for a traded player, the one he played most for.")
+    pos: Optional[StrictStr] = Field(default=None, description="The player's position, such as C, L, R or D.")
+    pos2: Optional[StrictStr] = Field(default=None, description="F for a forward, D for a defenseman.")
+    toi_minutes: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Minutes on the ice behind the offensive coefficients.")
+    def_toi_minutes: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Minutes on the ice behind the defensive coefficients.")
+    rapm_off: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Offensive RAPM on context xG: his effect on his team's. Higher is better.")
+    rapm_def: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Defensive RAPM on context xG: his effect on the opponents'. Lower is better.")
+    off_coeff_corsi: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Offensive RAPM on shot attempts: his effect on his team's. Higher is better.")
+    off_coeff_goals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Offensive RAPM on goals: his effect on his team's. Higher is better.")
+    def_coeff_corsi: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Defensive RAPM on shot attempts: his effect on the opponents'. Lower is better.")
+    def_coeff_goals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Defensive RAPM on goals: his effect on the opponents'. Lower is better.")
+    metric_for_context_xg: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="His team's context xG with him on the ice.")
+    metric_against_context_xg: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The opponents' context xG with him on the ice.")
+    metric_diff_context_xg: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Context xG for minus against with him on the ice.")
+    metric_for_corsi: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="His team's shot attempts with him on the ice.")
+    metric_against_corsi: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The opponents' shot attempts with him on the ice.")
+    metric_diff_corsi: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Shot attempts for minus against with him on the ice.")
+    metric_for_goals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="His team's goals with him on the ice.")
+    metric_against_goals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The opponents' goals with him on the ice.")
+    metric_diff_goals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Goals for minus against with him on the ice.")
+    on_ice_for_60_context_xg: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="His team's context xG per 60 minutes with him on the ice.")
+    on_ice_against_60_context_xg: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The opponents' context xG per 60 minutes with him on the ice.")
+    on_ice_diff_60_context_xg: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Context xG for minus against per 60 minutes with him on the ice.")
+    on_ice_for_60_corsi: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="His team's shot attempts per 60 minutes with him on the ice.")
+    on_ice_against_60_corsi: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The opponents' shot attempts per 60 minutes with him on the ice.")
+    on_ice_diff_60_corsi: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Shot attempts for minus against per 60 minutes with him on the ice.")
+    on_ice_for_60_goals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="His team's goals per 60 minutes with him on the ice.")
+    on_ice_against_60_goals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The opponents' goals per 60 minutes with him on the ice.")
+    on_ice_diff_60_goals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Goals for minus against per 60 minutes with him on the ice.")
+    total_rapm_context_xg: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Offensive minus defensive RAPM on context xG: his net effect.")
+    total_rapm_corsi: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Offensive minus defensive RAPM on shot attempts: his net effect.")
+    total_rapm_goals: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Offensive minus defensive RAPM on goals: his net effect.")
+    off_coeff_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="off_coeff_context_xg as a z-score within pos2, season and situation.")
+    off_coeff_corsi_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="off_coeff_corsi as a z-score within pos2, season and situation.")
+    off_coeff_goals_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="off_coeff_goals as a z-score within pos2, season and situation.")
+    def_coeff_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="def_coeff_context_xg as a z-score within pos2, season and situation.")
+    def_coeff_corsi_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="def_coeff_corsi as a z-score within pos2, season and situation.")
+    def_coeff_goals_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="def_coeff_goals as a z-score within pos2, season and situation.")
+    metric_for_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="metric_for_context_xg as a z-score within pos2, season and situation.")
+    metric_against_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="metric_against_context_xg as a z-score within pos2, season and situation.")
+    metric_diff_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="metric_diff_context_xg as a z-score within pos2, season and situation.")
+    metric_for_corsi_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="metric_for_corsi as a z-score within pos2, season and situation.")
+    metric_against_corsi_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="metric_against_corsi as a z-score within pos2, season and situation.")
+    metric_diff_corsi_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="metric_diff_corsi as a z-score within pos2, season and situation.")
+    metric_for_goals_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="metric_for_goals as a z-score within pos2, season and situation.")
+    metric_against_goals_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="metric_against_goals as a z-score within pos2, season and situation.")
+    metric_diff_goals_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="metric_diff_goals as a z-score within pos2, season and situation.")
+    on_ice_for_60_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="on_ice_for_60_context_xg as a z-score within pos2, season and situation.")
+    on_ice_against_60_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="on_ice_against_60_context_xg as a z-score within pos2, season and situation.")
+    on_ice_diff_60_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="on_ice_diff_60_context_xg as a z-score within pos2, season and situation.")
+    on_ice_for_60_corsi_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="on_ice_for_60_corsi as a z-score within pos2, season and situation.")
+    on_ice_against_60_corsi_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="on_ice_against_60_corsi as a z-score within pos2, season and situation.")
+    on_ice_diff_60_corsi_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="on_ice_diff_60_corsi as a z-score within pos2, season and situation.")
+    on_ice_for_60_goals_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="on_ice_for_60_goals as a z-score within pos2, season and situation.")
+    on_ice_against_60_goals_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="on_ice_against_60_goals as a z-score within pos2, season and situation.")
+    on_ice_diff_60_goals_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="on_ice_diff_60_goals as a z-score within pos2, season and situation.")
+    total_rapm_context_xg_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="total_rapm_context_xg as a z-score within pos2, season and situation.")
+    total_rapm_corsi_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="total_rapm_corsi as a z-score within pos2, season and situation.")
+    total_rapm_goals_z: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="total_rapm_goals as a z-score within pos2, season and situation.")
+    player: Optional[StrictStr] = Field(default=None, description="The player's name, such as FILIP FORSBERG.")
+    eh_id: Optional[StrictStr] = Field(default=None, description="The player's Evolving Hockey ID, such as FILIP.FORSBERG.")
     __properties: ClassVar[List[str]] = ["id", "api_id", "season", "session", "situation", "team", "pos", "pos2", "toi_minutes", "def_toi_minutes", "rapm_off", "rapm_def", "off_coeff_corsi", "off_coeff_goals", "def_coeff_corsi", "def_coeff_goals", "metric_for_context_xg", "metric_against_context_xg", "metric_diff_context_xg", "metric_for_corsi", "metric_against_corsi", "metric_diff_corsi", "metric_for_goals", "metric_against_goals", "metric_diff_goals", "on_ice_for_60_context_xg", "on_ice_against_60_context_xg", "on_ice_diff_60_context_xg", "on_ice_for_60_corsi", "on_ice_against_60_corsi", "on_ice_diff_60_corsi", "on_ice_for_60_goals", "on_ice_against_60_goals", "on_ice_diff_60_goals", "total_rapm_context_xg", "total_rapm_corsi", "total_rapm_goals", "off_coeff_context_xg_z", "off_coeff_corsi_z", "off_coeff_goals_z", "def_coeff_context_xg_z", "def_coeff_corsi_z", "def_coeff_goals_z", "metric_for_context_xg_z", "metric_against_context_xg_z", "metric_diff_context_xg_z", "metric_for_corsi_z", "metric_against_corsi_z", "metric_diff_corsi_z", "metric_for_goals_z", "metric_against_goals_z", "metric_diff_goals_z", "on_ice_for_60_context_xg_z", "on_ice_against_60_context_xg_z", "on_ice_diff_60_context_xg_z", "on_ice_for_60_corsi_z", "on_ice_against_60_corsi_z", "on_ice_diff_60_corsi_z", "on_ice_for_60_goals_z", "on_ice_against_60_goals_z", "on_ice_diff_60_goals_z", "total_rapm_context_xg_z", "total_rapm_corsi_z", "total_rapm_goals_z", "player", "eh_id"]
 
     model_config = ConfigDict(

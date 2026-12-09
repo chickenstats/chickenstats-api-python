@@ -3,9 +3,9 @@
 """
     chickenstats API
 
-     NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"detail\": ..., \"request_id\": ...}`, and the id is in the `X-Request-ID` header too. Send it along if you report a problem. 
+     NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Parameters  Every data route follows the same rules:  - A list takes repeated values, comma-separated ones, or both:   `team=NSH&team=DAL` and `team=NSH,DAL` are the same. - A filter is named after the row column it matches, such as `team`,   `event_team`, `strength_state` or `api_id`. A player's name filter pairs   with an id filter: `player` and `api_id`, `player_1` and `player_1_api_id`.   The exceptions are `sessions`, which matches `session` and takes `R` and   `P`; `play_id`, which matches play-by-play's `id`; and `goalie` and   `goalie_api_id`, which match `opp_goalie_api_id`. - An on/off parameter is a boolean that splits the rows by the columns it   names: `score_state`, `teammates` and `opposition` are off unless you turn   them on. `linemates` is on by default, since a `/lines` row without its   line is a `/team_stats` row. - `level` picks the grain of a game-level route: `game`, the default, or   `period`. Season rows have no `game_id` or `period`. - `fields` and `include` are lists too, and work the same on every route that   takes them.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"code\": ..., \"detail\": ..., \"request_id\": ...}`. `code` is a stable name to branch on, such as `quota_exceeded` or `tier_season_not_allowed`; each route lists the ones it sends. `detail` says it in words. The id is in the `X-Request-ID` header too. Send it along if you report a problem. 
 
-    The version of the OpenAPI document: 0.3.6
+    The version of the OpenAPI document: 0.3.7
     Contact: chicken@chickenandstats.com
     Generated by OpenAPI Generator (https://openapi-generator.tech)
 
@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,17 +28,17 @@ class LiveGamesPublic(BaseModel):
     """
     LiveGamesPublic
     """ # noqa: E501
-    game_id: StrictInt
-    game_date: Optional[StrictStr]
-    home_team: Optional[StrictStr]
-    away_team: Optional[StrictStr]
-    game_state: StrictStr
-    period: Optional[StrictInt]
-    time_remaining: Optional[StrictStr]
-    home_score: StrictInt
-    away_score: StrictInt
-    last_updated: datetime
-    xg_status: Optional[StrictStr] = None
+    game_id: StrictInt = Field(description="NHL game ID, such as 2026020001.")
+    game_date: Optional[StrictStr] = Field(description="Date of the game, such as 2026-12-08.")
+    home_team: Optional[StrictStr] = Field(description="Three-letter code of the home team, such as NSH.")
+    away_team: Optional[StrictStr] = Field(description="Three-letter code of the away team, such as DAL.")
+    game_state: StrictStr = Field(description="State of the game as the NHL API gives it, such as LIVE or FINAL.")
+    period: Optional[StrictInt] = Field(description="The period being played.")
+    time_remaining: Optional[StrictStr] = Field(description="Time left in the period, such as 12:34.")
+    home_score: StrictInt = Field(description="Goals scored by the home team.")
+    away_score: StrictInt = Field(description="Goals scored by the away team.")
+    last_updated: datetime = Field(description="When the live scraper last wrote this game.")
+    xg_status: Optional[StrictStr] = Field(default=None, description="Whether this game's live xG is filled in: 'scored'; 'disabled', when live xG scoring is switched off and the xG columns are null on purpose; or 'failed', when scoring was tried and did not finish, so the xG columns are null until the next change to the game is scored. Null for a game not scored since this field was added.")
     __properties: ClassVar[List[str]] = ["game_id", "game_date", "home_team", "away_team", "game_state", "period", "time_remaining", "home_score", "away_score", "last_updated", "xg_status"]
 
     @field_validator('xg_status')

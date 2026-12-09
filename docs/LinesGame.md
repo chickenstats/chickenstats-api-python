@@ -5,6 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**game_id** | **int** | NHL game ID, such as 2023020001. | [optional] 
+**period** | **int** | Period, such as 1, 2 or 3; 4 and up are overtime. Null on a whole-game row. | [optional] 
 **toi** | **float** |  | [optional] 
 **gf** | **int** |  | [optional] [default to 0]
 **ga** | **int** |  | [optional] [default to 0]
@@ -85,11 +87,9 @@ Name | Type | Description | Notes
 **pend10** | **int** |  | [optional] [default to 0]
 **season** | **int** |  | [optional] 
 **session** | **str** |  | [optional] 
-**game_id** | **int** |  | [optional] 
 **team** | **str** |  | [optional] 
 **opp_team** | **str** |  | [optional] 
 **strength_state** | **str** |  | [optional] 
-**period** | **int** |  | [optional] 
 **score_state** | **str** |  | [optional] 
 **forwards_api_id** | **str** |  | [optional] 
 **defense_api_id** | **str** |  | [optional] 
@@ -97,13 +97,13 @@ Name | Type | Description | Notes
 **opp_forwards_api_id** | **str** |  | [optional] 
 **opp_defense_api_id** | **str** |  | [optional] 
 **opp_goalie_api_id** | **int** |  | [optional] 
-**forwards** | **str** |  | [optional] 
-**defense** | **str** |  | [optional] 
-**own_goalie** | **str** |  | [optional] 
-**opp_forwards** | **str** |  | [optional] 
-**opp_defense** | **str** |  | [optional] 
-**opp_goalie** | **str** |  | [optional] 
-**game_date** | **str** |  | [optional] 
+**forwards** | **str** | Names of the row&#39;s team&#39;s forwards on the ice, as in forwards_api_id. | [optional] 
+**defense** | **str** | Names of the row&#39;s team&#39;s defensemen on the ice, as in defense_api_id. | [optional] 
+**own_goalie** | **str** | Name of the row&#39;s team&#39;s goalie, own_goalie_api_id. | [optional] 
+**opp_forwards** | **str** | Names of the opposing forwards on the ice, as in opp_forwards_api_id. | [optional] 
+**opp_defense** | **str** | Names of the opposing defensemen on the ice, as in opp_defense_api_id. | [optional] 
+**opp_goalie** | **str** | Name of the opposing goalie, opp_goalie_api_id. | [optional] 
+**game_date** | **str** | Date of the game, such as 2023-10-10. | [optional] 
 
 ## Example
 

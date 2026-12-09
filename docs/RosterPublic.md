@@ -13,14 +13,14 @@ Name | Type | Description | Notes
 **jersey** | **int** |  | [optional] 
 **position** | **str** |  | [optional] 
 **starter** | **int** |  | [optional] 
-**rookie** | **int** |  | [optional] 
-**captain** | **int** |  | [optional] 
-**alternate_captain** | **int** |  | [optional] 
+**rookie** | **int** | 1 for a rookie. | [optional] 
+**captain** | **int** | 1 for the captain. | [optional] 
+**alternate_captain** | **int** | 1 for an alternate captain. | [optional] 
 **status** | **str** |  | [optional] 
-**active** | **int** |  | [optional] 
-**player_name** | **str** |  | [optional] 
-**eh_id** | **str** |  | [optional] 
-**game_date** | **str** |  | [optional] 
+**active** | **int** | 1 for a player on the active roster. | [optional] 
+**player_name** | **str** | The player&#39;s name, such as FILIP FORSBERG. | [optional] 
+**eh_id** | **str** | The player&#39;s Evolving Hockey ID, such as FILIP.FORSBERG. | [optional] 
+**game_date** | **str** | Date of the game, such as 2023-10-10. | [optional] 
 
 ## Example
 

@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**code** | **str** |  | 
-**team_name** | **str** |  | [optional] 
-**division** | **str** |  | [optional] 
-**conference** | **str** |  | [optional] 
+**code** | **str** | Three-letter team code, such as NSH. | 
+**team_name** | **str** | Full team name, such as Nashville Predators. | [optional] 
+**division** | **str** | Division, such as Central. | [optional] 
+**conference** | **str** | Conference, such as Western. | [optional] 
 
 ## Example
 

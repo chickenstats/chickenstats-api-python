@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 **limit** | **int** |  | 
 **offset** | **int** |  | 
 **has_next** | **bool** |  | 
+**next_cursor** | **str** |  | [optional] 
 **notice** | **str** |  | [optional] 
 **data** | [**List[PbpPublic]**](PbpPublic.md) |  | 
-**next_cursor** | **str** |  | [optional] 
 
 ## Example
 

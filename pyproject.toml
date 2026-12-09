@@ -1,6 +1,6 @@
 [project]
 name = "chickenstats_api"
-version = "0.3.6"
+version = "0.3.7"
 description = "chickenstats API"
 authors = [
   {name = "chickenstats",email = "chicken@chickenandstats.com"},
@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/GIT_USER_ID/GIT_REPO_ID"
+Repository = "https://github.com/chickenstats/chickenstats-api-python"
 
 [tool.poetry]
 requires-poetry = ">=2.0"

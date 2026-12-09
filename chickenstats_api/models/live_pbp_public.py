@@ -3,9 +3,9 @@
 """
     chickenstats API
 
-     NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"detail\": ..., \"request_id\": ...}`, and the id is in the `X-Request-ID` header too. Send it along if you report a problem. 
+     NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Parameters  Every data route follows the same rules:  - A list takes repeated values, comma-separated ones, or both:   `team=NSH&team=DAL` and `team=NSH,DAL` are the same. - A filter is named after the row column it matches, such as `team`,   `event_team`, `strength_state` or `api_id`. A player's name filter pairs   with an id filter: `player` and `api_id`, `player_1` and `player_1_api_id`.   The exceptions are `sessions`, which matches `session` and takes `R` and   `P`; `play_id`, which matches play-by-play's `id`; and `goalie` and   `goalie_api_id`, which match `opp_goalie_api_id`. - An on/off parameter is a boolean that splits the rows by the columns it   names: `score_state`, `teammates` and `opposition` are off unless you turn   them on. `linemates` is on by default, since a `/lines` row without its   line is a `/team_stats` row. - `level` picks the grain of a game-level route: `game`, the default, or   `period`. Season rows have no `game_id` or `period`. - `fields` and `include` are lists too, and work the same on every route that   takes them.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"code\": ..., \"detail\": ..., \"request_id\": ...}`. `code` is a stable name to branch on, such as `quota_exceeded` or `tier_season_not_allowed`; each route lists the ones it sends. `detail` says it in words. The id is in the `X-Request-ID` header too. Send it along if you report a problem. 
 
-    The version of the OpenAPI document: 0.3.6
+    The version of the OpenAPI document: 0.3.7
     Contact: chicken@chickenandstats.com
     Generated by OpenAPI Generator (https://openapi-generator.tech)
 
@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -118,12 +118,12 @@ class LivePbpPublic(BaseModel):
     change_off_goalie_count: Optional[StrictInt] = None
     change_on_goalie_api_id: Optional[StrictStr] = None
     change_off_goalie_api_id: Optional[StrictStr] = None
-    base_xg: Optional[Union[StrictFloat, StrictInt]] = None
-    base_xg_adj: Optional[Union[StrictFloat, StrictInt]] = None
-    context_xg: Optional[Union[StrictFloat, StrictInt]] = None
-    context_xg_adj: Optional[Union[StrictFloat, StrictInt]] = None
-    pred_goal: Optional[Union[StrictFloat, StrictInt]] = None
-    pred_goal_adj: Optional[Union[StrictFloat, StrictInt]] = None
+    base_xg: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Expected goals from where the shot was taken and what kind of shot it was. Null for anything but a shot, miss or goal, or before the game is scored.")
+    base_xg_adj: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="base_xg adjusted for score and venue.")
+    context_xg: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Expected goals from base_xg's inputs plus what led up to the shot.")
+    context_xg_adj: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="context_xg adjusted for score and venue.")
+    pred_goal: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Expected goals from context_xg's inputs plus who took the shot and who faced it.")
+    pred_goal_adj: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="pred_goal adjusted for score and venue.")
     goal: Optional[StrictInt] = 0
     goal_adj: Optional[Union[StrictFloat, StrictInt]] = 0
     hd_goal: Optional[StrictInt] = 0
@@ -165,11 +165,11 @@ class LivePbpPublic(BaseModel):
     cs_version: Optional[StrictStr] = None
     shootout_attempt: Optional[StrictInt] = None
     shootout_goal: Optional[StrictInt] = None
-    player_1: Optional[StrictStr] = None
-    player_2: Optional[StrictStr] = None
-    player_3: Optional[StrictStr] = None
-    game_date: Optional[StrictStr] = None
-    last_updated: Optional[datetime] = None
+    player_1: Optional[StrictStr] = Field(default=None, description="Name of the player in player_1_api_id.")
+    player_2: Optional[StrictStr] = Field(default=None, description="Name of the player in player_2_api_id.")
+    player_3: Optional[StrictStr] = Field(default=None, description="Name of the player in player_3_api_id.")
+    game_date: Optional[StrictStr] = Field(default=None, description="Date of the game, such as 2023-10-10.")
+    last_updated: Optional[datetime] = Field(default=None, description="When the live scraper last wrote this row.")
     __properties: ClassVar[List[str]] = ["id", "season", "session", "game_id", "event_idx", "period", "period_seconds", "game_seconds", "strength_state", "event_team", "opp_team", "event", "description", "zone", "coords_x", "coords_y", "danger", "high_danger", "player_1_api_id", "player_1_type", "player_2_api_id", "player_2_type", "player_3_api_id", "player_3_type", "score_state", "score_diff", "forwards_percent", "opp_forwards_percent", "shot_type", "event_length", "event_distance", "pbp_distance", "event_angle", "penalty", "penalty_length", "event_team_skaters", "teammates_api_id", "own_goalie_api_id", "forwards_api_id", "forwards_count", "defense_api_id", "defense_count", "opp_strength_state", "opp_score_state", "opp_score_diff", "opp_team_skaters", "opp_team_on_api_id", "opp_goalie_api_id", "opp_forwards_api_id", "opp_forwards_count", "opp_defense_api_id", "opp_defense_count", "home_score", "home_score_diff", "away_score", "away_score_diff", "is_home", "is_away", "home_skaters", "away_skaters", "home_on_api_id", "away_on_api_id", "home_forwards_api_id", "home_forwards_count", "home_forwards_percent", "home_defense_api_id", "home_defense_count", "home_goalie_api_id", "away_forwards_api_id", "away_forwards_count", "away_forwards_percent", "away_defense_api_id", "away_defense_count", "away_goalie_api_id", "change_on_count", "change_off_count", "change_on_api_id", "change_off_api_id", "change_on_forwards_count", "change_off_forwards_count", "change_on_forwards_api_id", "change_off_forwards_api_id", "change_on_defense_count", "change_off_defense_count", "change_on_defense_api_id", "change_off_defense_api_id", "change_on_goalie_count", "change_off_goalie_count", "change_on_goalie_api_id", "change_off_goalie_api_id", "base_xg", "base_xg_adj", "context_xg", "context_xg_adj", "pred_goal", "pred_goal_adj", "goal", "goal_adj", "hd_goal", "shot", "shot_adj", "hd_shot", "miss", "miss_adj", "hd_miss", "fenwick", "fenwick_adj", "hd_fenwick", "corsi", "corsi_adj", "block", "block_adj", "teammate_block", "teammate_block_adj", "hit", "give", "take", "fac", "penl", "change", "stop", "chl", "ozf", "nzf", "dzf", "ozc", "nzc", "dzc", "otf", "pen0", "pen2", "pen4", "pen5", "pen10", "cs_version", "shootout_attempt", "shootout_goal", "player_1", "player_2", "player_3", "game_date", "last_updated"]
 
     model_config = ConfigDict(

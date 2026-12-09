@@ -3,9 +3,9 @@
 """
     chickenstats API
 
-     NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"detail\": ..., \"request_id\": ...}`, and the id is in the `X-Request-ID` header too. Send it along if you report a problem. 
+     NHL play-by-play, stats, lines and team data, from the same pipeline behind [chickenstats.com](https://chickenstats.com).  ## Quickstart  Get a token on [your account's API page](https://chickenstats.com/account/api). The [chickenstats](https://docs.chickenstats.com) library pages for you and returns a Polars frame (or pandas), from 1.9.2 on:  ```python from chickenstats.api import ChickenStats  cs = ChickenStats(token=\"<token>\")  # or set CHICKENSTATS_API_TOKEN stats = cs.download_season_stats(season=20162017, sessions=\"P\") ```  Or, from 1.9.3, run `chickenstats login` once and call `ChickenStats()` with no token.  Anything else sends the token as a bearer token and pages with `limit` and `offset`:  ```bash curl -H \"Authorization: Bearer $TOKEN\" \\   \"https://api.chickenstats.com/api/v1/chicken_nhl/play_by_play?season=20162017&sessions=P&limit=100\" ```  A script that signs itself in uses OAuth 2.0 at `/api/v1/auth/token` (password, refresh and device grants). Log in on the website and every Try it out here uses your session.  Try it out asks for 100 rows, so the page stays quick. Leave `limit` out of your own calls and you get 10,000, or your tier's maximum if that's smaller.  ## Parameters  Every data route follows the same rules:  - A list takes repeated values, comma-separated ones, or both:   `team=NSH&team=DAL` and `team=NSH,DAL` are the same. - A filter is named after the row column it matches, such as `team`,   `event_team`, `strength_state` or `api_id`. A player's name filter pairs   with an id filter: `player` and `api_id`, `player_1` and `player_1_api_id`.   The exceptions are `sessions`, which matches `session` and takes `R` and   `P`; `play_id`, which matches play-by-play's `id`; and `goalie` and   `goalie_api_id`, which match `opp_goalie_api_id`. - An on/off parameter is a boolean that splits the rows by the columns it   names: `score_state`, `teammates` and `opposition` are off unless you turn   them on. `linemates` is on by default, since a `/lines` row without its   line is a `/team_stats` row. - `level` picks the grain of a game-level route: `game`, the default, or   `period`. Season rows have no `game_id` or `period`. - `fields` and `include` are lists too, and work the same on every route that   takes them.  ## Quotas and errors  Metered responses carry `X-Quota-Limit`, `X-Quota-Used` and `X-Quota-Remaining`, so you can watch your monthly allowance before it runs out.  | Status | What it means | | ------ | ------------- | | 400 | `limit` is over your tier's maximum rows per request | | 401 | The token is missing, invalid or expired | | 403 | Your tier doesn't include this data | | 422 | A parameter failed validation | | 429 | You're over your monthly quota, or the rate limit |  Every error comes back as `{\"code\": ..., \"detail\": ..., \"request_id\": ...}`. `code` is a stable name to branch on, such as `quota_exceeded` or `tier_season_not_allowed`; each route lists the ones it sends. `detail` says it in words. The id is in the `X-Request-ID` header too. Send it along if you report a problem. 
 
-    The version of the OpenAPI document: 0.3.6
+    The version of the OpenAPI document: 0.3.7
     Contact: chicken@chickenandstats.com
     Generated by OpenAPI Generator (https://openapi-generator.tech)
 
@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,6 +27,8 @@ class LinesGame(BaseModel):
     """
     LinesGame
     """ # noqa: E501
+    game_id: Optional[StrictInt] = Field(default=None, description="NHL game ID, such as 2023020001.")
+    period: Optional[StrictInt] = Field(default=None, description="Period, such as 1, 2 or 3; 4 and up are overtime. Null on a whole-game row.")
     toi: Optional[Union[StrictFloat, StrictInt]] = None
     gf: Optional[StrictInt] = 0
     ga: Optional[StrictInt] = 0
@@ -107,11 +109,9 @@ class LinesGame(BaseModel):
     pend10: Optional[StrictInt] = 0
     season: Optional[StrictInt] = None
     session: Optional[StrictStr] = None
-    game_id: Optional[StrictInt] = None
     team: Optional[StrictStr] = None
     opp_team: Optional[StrictStr] = None
     strength_state: Optional[StrictStr] = None
-    period: Optional[StrictInt] = None
     score_state: Optional[StrictStr] = None
     forwards_api_id: Optional[StrictStr] = None
     defense_api_id: Optional[StrictStr] = None
@@ -119,14 +119,14 @@ class LinesGame(BaseModel):
     opp_forwards_api_id: Optional[StrictStr] = None
     opp_defense_api_id: Optional[StrictStr] = None
     opp_goalie_api_id: Optional[StrictInt] = None
-    forwards: Optional[StrictStr] = None
-    defense: Optional[StrictStr] = None
-    own_goalie: Optional[StrictStr] = None
-    opp_forwards: Optional[StrictStr] = None
-    opp_defense: Optional[StrictStr] = None
-    opp_goalie: Optional[StrictStr] = None
-    game_date: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["toi", "gf", "ga", "gf_adj", "ga_adj", "hdgf", "hdga", "base_xgf", "base_xga", "base_xgf_adj", "base_xga_adj", "context_xgf", "context_xga", "context_xgf_adj", "context_xga_adj", "xgf", "xga", "xgf_adj", "xga_adj", "sf", "sa", "sf_adj", "sa_adj", "hdsf", "hdsa", "ff", "fa", "ff_adj", "fa_adj", "hdff", "hdfa", "cf", "ca", "cf_adj", "ca_adj", "bsf", "bsa", "bsf_adj", "bsa_adj", "msf", "msa", "msf_adj", "msa_adj", "hdmsf", "hdmsa", "teammate_block", "teammate_block_adj", "opp_teammate_block", "opp_teammate_block_adj", "give", "take", "ozs", "nzs", "dzs", "otf", "hf", "ht", "ozf", "nzf", "dzf", "fow", "fol", "ozfw", "ozfl", "nzfw", "nzfl", "dzfw", "dzfl", "pent0", "pent2", "pent4", "pent5", "pent10", "pend0", "pend2", "pend4", "pend5", "pend10", "season", "session", "game_id", "team", "opp_team", "strength_state", "period", "score_state", "forwards_api_id", "defense_api_id", "own_goalie_api_id", "opp_forwards_api_id", "opp_defense_api_id", "opp_goalie_api_id", "forwards", "defense", "own_goalie", "opp_forwards", "opp_defense", "opp_goalie", "game_date"]
+    forwards: Optional[StrictStr] = Field(default=None, description="Names of the row's team's forwards on the ice, as in forwards_api_id.")
+    defense: Optional[StrictStr] = Field(default=None, description="Names of the row's team's defensemen on the ice, as in defense_api_id.")
+    own_goalie: Optional[StrictStr] = Field(default=None, description="Name of the row's team's goalie, own_goalie_api_id.")
+    opp_forwards: Optional[StrictStr] = Field(default=None, description="Names of the opposing forwards on the ice, as in opp_forwards_api_id.")
+    opp_defense: Optional[StrictStr] = Field(default=None, description="Names of the opposing defensemen on the ice, as in opp_defense_api_id.")
+    opp_goalie: Optional[StrictStr] = Field(default=None, description="Name of the opposing goalie, opp_goalie_api_id.")
+    game_date: Optional[StrictStr] = Field(default=None, description="Date of the game, such as 2023-10-10.")
+    __properties: ClassVar[List[str]] = ["game_id", "period", "toi", "gf", "ga", "gf_adj", "ga_adj", "hdgf", "hdga", "base_xgf", "base_xga", "base_xgf_adj", "base_xga_adj", "context_xgf", "context_xga", "context_xgf_adj", "context_xga_adj", "xgf", "xga", "xgf_adj", "xga_adj", "sf", "sa", "sf_adj", "sa_adj", "hdsf", "hdsa", "ff", "fa", "ff_adj", "fa_adj", "hdff", "hdfa", "cf", "ca", "cf_adj", "ca_adj", "bsf", "bsa", "bsf_adj", "bsa_adj", "msf", "msa", "msf_adj", "msa_adj", "hdmsf", "hdmsa", "teammate_block", "teammate_block_adj", "opp_teammate_block", "opp_teammate_block_adj", "give", "take", "ozs", "nzs", "dzs", "otf", "hf", "ht", "ozf", "nzf", "dzf", "fow", "fol", "ozfw", "ozfl", "nzfw", "nzfl", "dzfw", "dzfl", "pent0", "pent2", "pent4", "pent5", "pent10", "pend0", "pend2", "pend4", "pend5", "pend10", "season", "session", "team", "opp_team", "strength_state", "score_state", "forwards_api_id", "defense_api_id", "own_goalie_api_id", "opp_forwards_api_id", "opp_defense_api_id", "opp_goalie_api_id", "forwards", "defense", "own_goalie", "opp_forwards", "opp_defense", "opp_goalie", "game_date"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -167,6 +167,11 @@ class LinesGame(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if period (nullable) is None
+        # and model_fields_set contains the field
+        if self.period is None and "period" in self.model_fields_set:
+            _dict['period'] = None
+
         # set to None if opp_teammate_block (nullable) is None
         # and model_fields_set contains the field
         if self.opp_teammate_block is None and "opp_teammate_block" in self.model_fields_set:
@@ -216,11 +221,6 @@ class LinesGame(BaseModel):
         # and model_fields_set contains the field
         if self.strength_state is None and "strength_state" in self.model_fields_set:
             _dict['strength_state'] = None
-
-        # set to None if period (nullable) is None
-        # and model_fields_set contains the field
-        if self.period is None and "period" in self.model_fields_set:
-            _dict['period'] = None
 
         # set to None if score_state (nullable) is None
         # and model_fields_set contains the field
@@ -304,6 +304,8 @@ class LinesGame(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "game_id": obj.get("game_id"),
+            "period": obj.get("period"),
             "toi": obj.get("toi"),
             "gf": obj.get("gf") if obj.get("gf") is not None else 0,
             "ga": obj.get("ga") if obj.get("ga") is not None else 0,
@@ -384,11 +386,9 @@ class LinesGame(BaseModel):
             "pend10": obj.get("pend10") if obj.get("pend10") is not None else 0,
             "season": obj.get("season"),
             "session": obj.get("session"),
-            "game_id": obj.get("game_id"),
             "team": obj.get("team"),
             "opp_team": obj.get("opp_team"),
             "strength_state": obj.get("strength_state"),
-            "period": obj.get("period"),
             "score_state": obj.get("score_state"),
             "forwards_api_id": obj.get("forwards_api_id"),
             "defense_api_id": obj.get("defense_api_id"),

@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url** | **str** | Signed GET URL to the parquet file. | 
 **expires_at** | **datetime** | When the URL stops working. | 
-**season** | **int** |  | 
-**rows** | **int** |  | 
-**bytes** | **int** |  | 
+**season** | **int** | Season in the file, such as 20232024. | 
+**rows** | **int** | Rows in the file. | 
+**bytes** | **int** | Size of the file in bytes. | 
 **updated_at** | **datetime** | When the file was written. | 
 
 ## Example

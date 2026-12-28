@@ -15,7 +15,6 @@ Name | Type | Description | Notes
 **birth_city** | **str** | City of birth. | [optional] 
 **birth_state_province** | **str** | State or province of birth. | [optional] 
 **birth_country** | **str** | Country of birth. | [optional] 
-**nationality** | **str** | Nationality. | [optional] 
 **height** | **float** | Height in inches. | [optional] 
 **weight** | **int** | Weight in pounds. | [optional] 
 

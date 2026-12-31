@@ -1,6 +1,6 @@
 [project]
 name = "chickenstats_api"
-version = "0.3.8"
+version = "0.3.9"
 description = "chickenstats API"
 authors = [
   {name = "chickenstats",email = "chicken@chickenandstats.com"},

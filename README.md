@@ -76,8 +76,8 @@ in words. The id is in the `X-Request-ID` header too. Send it along if you
 report a problem.
 
 
-- API version: 0.3.8
-- Package version: 0.3.8
+- API version: 0.3.9
+- Package version: 0.3.9
 
 ## Requirements
 

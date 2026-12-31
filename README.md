@@ -194,6 +194,7 @@ Class | Method | HTTP request | Description
 *UsersApi* | [**resend_verification**](docs/UsersApi.md#resend_verification) | **POST** /api/v1/users/me/resend-verification | Resend the verification email
 *UsersApi* | [**revoke_all_api_tokens**](docs/UsersApi.md#revoke_all_api_tokens) | **DELETE** /api/v1/users/me/tokens | Revoke every API token
 *UsersApi* | [**revoke_api_token**](docs/UsersApi.md#revoke_api_token) | **DELETE** /api/v1/users/me/tokens/{token_id} | Revoke an API token
+*UsersApi* | [**set_contributor_username**](docs/UsersApi.md#set_contributor_username) | **PUT** /api/v1/users/me/contributor-username | Choose your contributor username
 *UsersApi* | [**signup**](docs/UsersApi.md#signup) | **POST** /api/v1/users/signup | Sign up
 *UsersApi* | [**update_newsletter**](docs/UsersApi.md#update_newsletter) | **PATCH** /api/v1/users/me/newsletter | Change newsletter preference
 *UsersApi* | [**update_password_me**](docs/UsersApi.md#update_password_me) | **PATCH** /api/v1/users/me/password | Change your password
@@ -207,6 +208,7 @@ Class | Method | HTTP request | Description
  - [ApiTokenPublic](docs/ApiTokenPublic.md)
  - [ChangesPublic](docs/ChangesPublic.md)
  - [ChangesResponse](docs/ChangesResponse.md)
+ - [ContributorUsername](docs/ContributorUsername.md)
  - [Detail](docs/Detail.md)
  - [DeviceApproval](docs/DeviceApproval.md)
  - [DeviceAuthorization](docs/DeviceAuthorization.md)

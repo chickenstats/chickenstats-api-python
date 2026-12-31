@@ -44,7 +44,8 @@ class TestUserPublic(unittest.TestCase):
                 tier = 'free',
                 id = '',
                 tools_write = True,
-                email_verified = True
+                email_verified = True,
+                contributor_username = ''
             )
         else:
             return UserPublic(

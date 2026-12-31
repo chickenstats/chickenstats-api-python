@@ -20,6 +20,7 @@ from chickenstats_api.models.api_token_created import ApiTokenCreated
 from chickenstats_api.models.api_token_public import ApiTokenPublic
 from chickenstats_api.models.changes_public import ChangesPublic
 from chickenstats_api.models.changes_response import ChangesResponse
+from chickenstats_api.models.contributor_username import ContributorUsername
 from chickenstats_api.models.detail import Detail
 from chickenstats_api.models.device_approval import DeviceApproval
 from chickenstats_api.models.device_authorization import DeviceAuthorization

@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**resend_verification**](UsersApi.md#resend_verification) | **POST** /api/v1/users/me/resend-verification | Resend the verification email
 [**revoke_all_api_tokens**](UsersApi.md#revoke_all_api_tokens) | **DELETE** /api/v1/users/me/tokens | Revoke every API token
 [**revoke_api_token**](UsersApi.md#revoke_api_token) | **DELETE** /api/v1/users/me/tokens/{token_id} | Revoke an API token
+[**set_contributor_username**](UsersApi.md#set_contributor_username) | **PUT** /api/v1/users/me/contributor-username | Choose your contributor username
 [**signup**](UsersApi.md#signup) | **POST** /api/v1/users/signup | Sign up
 [**update_newsletter**](UsersApi.md#update_newsletter) | **PATCH** /api/v1/users/me/newsletter | Change newsletter preference
 [**update_password_me**](UsersApi.md#update_password_me) | **PATCH** /api/v1/users/me/password | Change your password
@@ -1180,6 +1181,90 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | Successful Response |  -  |
+**401** | No token, or an expired or revoked one. code is not_authenticated or invalid_token; token_expired (refresh); token_revoked or no_account (sign in again); recent_sign_in_required (sign in again for this change); or named_token_expired or named_token_revoked (make a new API token). error_description repeats the token codes. |  -  |
+**4XX** | A client error. See &#x60;code&#x60;. |  -  |
+**5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **set_contributor_username**
+> UserPublic set_contributor_username(contributor_username)
+
+Choose your contributor username
+
+Name your contributor VM and folder. It can be chosen once.
+
+3 to 20 characters: lower-case letters, digits and single hyphens,
+starting with a letter and not ending with a hyphen. 403
+not_a_contributor, 409 username_locked once you have one, 422
+invalid_username, 409 username_taken if someone else has it.
+
+### Example
+
+* OAuth Authentication (OAuth2PasswordBearer):
+
+```python
+import chickenstats_api
+from chickenstats_api.models.contributor_username import ContributorUsername
+from chickenstats_api.models.user_public import UserPublic
+from chickenstats_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.chickenstats.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = chickenstats_api.Configuration(
+    host = "https://api.chickenstats.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with chickenstats_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = chickenstats_api.UsersApi(api_client)
+    contributor_username = chickenstats_api.ContributorUsername() # ContributorUsername | 
+
+    try:
+        # Choose your contributor username
+        api_response = api_instance.set_contributor_username(contributor_username)
+        print("The response of UsersApi->set_contributor_username:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UsersApi->set_contributor_username: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **contributor_username** | [**ContributorUsername**](ContributorUsername.md)|  | 
+
+### Return type
+
+[**UserPublic**](UserPublic.md)
+
+### Authorization
+
+[OAuth2PasswordBearer](../README.md#OAuth2PasswordBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
 **401** | No token, or an expired or revoked one. code is not_authenticated or invalid_token; token_expired (refresh); token_revoked or no_account (sign in again); recent_sign_in_required (sign in again for this change); or named_token_expired or named_token_revoked (make a new API token). error_description repeats the token codes. |  -  |
 **4XX** | A client error. See &#x60;code&#x60;. |  -  |
 **5XX** | A server error: internal_error, server_busy, query_timeout, auth_unavailable or service_unavailable. Quote the request_id if you report it. |  -  |

@@ -32,6 +32,7 @@ chickenstats_api/models/api_token_created.py
 chickenstats_api/models/api_token_public.py
 chickenstats_api/models/changes_public.py
 chickenstats_api/models/changes_response.py
+chickenstats_api/models/contributor_username.py
 chickenstats_api/models/detail.py
 chickenstats_api/models/device_approval.py
 chickenstats_api/models/device_authorization.py
@@ -103,6 +104,7 @@ docs/AuthApi.md
 docs/ChangesApi.md
 docs/ChangesPublic.md
 docs/ChangesResponse.md
+docs/ContributorUsername.md
 docs/Detail.md
 docs/DeviceApproval.md
 docs/DeviceAuthorization.md
@@ -193,6 +195,7 @@ test/test_auth_api.py
 test/test_changes_api.py
 test/test_changes_public.py
 test/test_changes_response.py
+test/test_contributor_username.py
 test/test_detail.py
 test/test_device_approval.py
 test/test_device_authorization.py

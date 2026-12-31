@@ -22,6 +22,7 @@ from typing import List
 from chickenstats_api.models.api_token_create import ApiTokenCreate
 from chickenstats_api.models.api_token_created import ApiTokenCreated
 from chickenstats_api.models.api_token_public import ApiTokenPublic
+from chickenstats_api.models.contributor_username import ContributorUsername
 from chickenstats_api.models.email_change_confirm import EmailChangeConfirm
 from chickenstats_api.models.email_change_request import EmailChangeRequest
 from chickenstats_api.models.link_token import LinkToken
@@ -2669,6 +2670,202 @@ class UsersApi:
         return self.api_client.param_serialize(
             method='DELETE',
             resource_path='/api/v1/users/me/tokens/{token_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def set_contributor_username(
+        self,
+        contributor_username: ContributorUsername,
+        _request_timeout: Optional[Union[float, Tuple[float, float]]] = None,
+    ) -> UserPublic:
+        """Choose your contributor username
+
+        Name your contributor VM and folder. It can be chosen once.  3 to 20 characters: lower-case letters, digits and single hyphens, starting with a letter and not ending with a hyphen. 403 not_a_contributor, 409 username_locked once you have one, 422 invalid_username, 409 username_taken if someone else has it.
+
+        :param contributor_username: (required)
+        :type contributor_username: ContributorUsername
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_contributor_username_serialize(
+            contributor_username=contributor_username,
+            _request_auth=None,
+            _content_type=None,
+            _headers=None,
+            _host_index=0
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UserPublic",
+            '401': "OAuthError",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
+        }
+
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def set_contributor_username_with_http_info(
+        self,
+        contributor_username: ContributorUsername,
+        _request_timeout: Optional[Union[float, Tuple[float, float]]] = None,
+    ) -> ApiResponse[UserPublic]:
+        """Choose your contributor username
+
+        Name your contributor VM and folder. It can be chosen once.  3 to 20 characters: lower-case letters, digits and single hyphens, starting with a letter and not ending with a hyphen. 403 not_a_contributor, 409 username_locked once you have one, 422 invalid_username, 409 username_taken if someone else has it.
+
+        :param contributor_username: (required)
+        :type contributor_username: ContributorUsername
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_contributor_username_serialize(
+            contributor_username=contributor_username,
+            _request_auth=None,
+            _content_type=None,
+            _headers=None,
+            _host_index=0
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UserPublic",
+            '401': "OAuthError",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
+        }
+
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def set_contributor_username_without_preload_content(
+        self,
+        contributor_username: ContributorUsername,
+        _request_timeout: Optional[Union[float, Tuple[float, float]]] = None,
+    ) -> RESTResponseType:
+        """Choose your contributor username
+
+        Name your contributor VM and folder. It can be chosen once.  3 to 20 characters: lower-case letters, digits and single hyphens, starting with a letter and not ending with a hyphen. 403 not_a_contributor, 409 username_locked once you have one, 422 invalid_username, 409 username_taken if someone else has it.
+
+        :param contributor_username: (required)
+        :type contributor_username: ContributorUsername
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_contributor_username_serialize(
+            contributor_username=contributor_username,
+            _request_auth=None,
+            _content_type=None,
+            _headers=None,
+            _host_index=0
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UserPublic",
+            '401': "OAuthError",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
+        }
+
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _set_contributor_username_serialize(
+        self,
+        contributor_username,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if contributor_username is not None:
+            _body_params = contributor_username
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2PasswordBearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/api/v1/users/me/contributor-username',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

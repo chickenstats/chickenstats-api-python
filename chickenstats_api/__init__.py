@@ -49,6 +49,7 @@ __all__ = [
     "ApiTokenPublic",
     "ChangesPublic",
     "ChangesResponse",
+    "ContributorUsername",
     "Detail",
     "DeviceApproval",
     "DeviceAuthorization",
@@ -148,6 +149,7 @@ from chickenstats_api.models.api_token_created import ApiTokenCreated as ApiToke
 from chickenstats_api.models.api_token_public import ApiTokenPublic as ApiTokenPublic
 from chickenstats_api.models.changes_public import ChangesPublic as ChangesPublic
 from chickenstats_api.models.changes_response import ChangesResponse as ChangesResponse
+from chickenstats_api.models.contributor_username import ContributorUsername as ContributorUsername
 from chickenstats_api.models.detail import Detail as Detail
 from chickenstats_api.models.device_approval import DeviceApproval as DeviceApproval
 from chickenstats_api.models.device_authorization import DeviceAuthorization as DeviceAuthorization

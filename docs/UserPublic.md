@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **id** | **str** |  | 
 **tools_write** | **bool** |  | [optional] [default to False]
 **email_verified** | **bool** |  | [optional] 
+**contributor_username** | **str** |  | [optional] 
 
 ## Example
 

@@ -132,6 +132,13 @@ class TestUsersApi(unittest.TestCase):
         """
         pass
 
+    def test_set_contributor_username(self) -> None:
+        """Test case for set_contributor_username
+
+        Choose your contributor username
+        """
+        pass
+
     def test_signup(self) -> None:
         """Test case for signup
 

@@ -37,7 +37,8 @@ class UserPublic(BaseModel):
     id: StrictStr
     tools_write: Optional[StrictBool] = False
     email_verified: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["email", "is_active", "is_superuser", "is_contributor", "full_name", "tier", "id", "tools_write", "email_verified"]
+    contributor_username: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["email", "is_active", "is_superuser", "is_contributor", "full_name", "tier", "id", "tools_write", "email_verified", "contributor_username"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,6 +89,11 @@ class UserPublic(BaseModel):
         if self.email_verified is None and "email_verified" in self.model_fields_set:
             _dict['email_verified'] = None
 
+        # set to None if contributor_username (nullable) is None
+        # and model_fields_set contains the field
+        if self.contributor_username is None and "contributor_username" in self.model_fields_set:
+            _dict['contributor_username'] = None
+
         return _dict
 
     @classmethod
@@ -108,7 +114,8 @@ class UserPublic(BaseModel):
             "tier": obj.get("tier") if obj.get("tier") is not None else 'free',
             "id": obj.get("id"),
             "tools_write": obj.get("tools_write") if obj.get("tools_write") is not None else False,
-            "email_verified": obj.get("email_verified")
+            "email_verified": obj.get("email_verified"),
+            "contributor_username": obj.get("contributor_username")
         })
         return _obj
 

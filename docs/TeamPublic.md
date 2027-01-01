@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **str** | Three-letter team code, such as NSH. | 
 **team_name** | **str** | Full team name, such as Nashville Predators. | [optional] 
+**team_id** | **int** | NHL team ID, such as 18 for NSH. | [optional] 
 **division** | **str** | Division, such as Central. | [optional] 
 **conference** | **str** | Conference, such as Western. | [optional] 
 

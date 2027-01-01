@@ -47,6 +47,7 @@ class TestTeamResponse(unittest.TestCase):
                     chickenstats_api.models.team_public.TeamPublic(
                         code = '', 
                         team_name = '', 
+                        team_id = 56, 
                         division = '', 
                         conference = '', )
                     ]
@@ -62,6 +63,7 @@ class TestTeamResponse(unittest.TestCase):
                     chickenstats_api.models.team_public.TeamPublic(
                         code = '', 
                         team_name = '', 
+                        team_id = 56, 
                         division = '', 
                         conference = '', )
                     ],

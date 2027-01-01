@@ -38,6 +38,7 @@ class TestTeamPublic(unittest.TestCase):
             return TeamPublic(
                 code = '',
                 team_name = '',
+                team_id = 56,
                 division = '',
                 conference = ''
             )

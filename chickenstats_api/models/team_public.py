@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,9 +29,10 @@ class TeamPublic(BaseModel):
     """ # noqa: E501
     code: StrictStr = Field(description="Three-letter team code, such as NSH.")
     team_name: Optional[StrictStr] = Field(default=None, description="Full team name, such as Nashville Predators.")
+    team_id: Optional[StrictInt] = Field(default=None, description="NHL team ID, such as 18 for NSH.")
     division: Optional[StrictStr] = Field(default=None, description="Division, such as Central.")
     conference: Optional[StrictStr] = Field(default=None, description="Conference, such as Western.")
-    __properties: ClassVar[List[str]] = ["code", "team_name", "division", "conference"]
+    __properties: ClassVar[List[str]] = ["code", "team_name", "team_id", "division", "conference"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,6 +78,11 @@ class TeamPublic(BaseModel):
         if self.team_name is None and "team_name" in self.model_fields_set:
             _dict['team_name'] = None
 
+        # set to None if team_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.team_id is None and "team_id" in self.model_fields_set:
+            _dict['team_id'] = None
+
         # set to None if division (nullable) is None
         # and model_fields_set contains the field
         if self.division is None and "division" in self.model_fields_set:
@@ -101,6 +107,7 @@ class TeamPublic(BaseModel):
         _obj = cls.model_validate({
             "code": obj.get("code"),
             "team_name": obj.get("team_name"),
+            "team_id": obj.get("team_id"),
             "division": obj.get("division"),
             "conference": obj.get("conference")
         })
